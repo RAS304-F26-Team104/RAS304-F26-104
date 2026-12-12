@@ -7,6 +7,11 @@ title: Design Ideation
 
 This matrix outlines 100 modular features engineered to satisfy our top 20 high-priority (P8-P10) user needs. Each PRD requirement includes 5 actionable feature details across mechanics, electronics, and software. These concepts serve as mix-and-match building blocks to achieve dynamic force compliance, structural durability, and reliable tactile feedback.
 
+
+## Changes from the Design Ideation
+
+Board 3 originally used a load cell and instrumentation amplifier, but a load cell does not work for a gripper for obvious reasons. We switched to a thin Interlink FSR 402 with a voltage divider, gain stage, and low-pass filter on a single MCP6004 op-amp, powered by a 5 V LM7805.
+
 ### Grasping Versatility and Orientation
 
 
@@ -297,7 +302,7 @@ Another aspect our group started thinking about was software applications which 
 | Node layout | One housing with all electronics | One function per board: grip actuation, FSR force sensing, IR proximity, and accelerometer slip detection | Each teammate could own, build, and test one node independently |
 | Safety | Mostly firmware-based | Hardwired E-STOP and ALERT lines on every cable, plus current sensing and overload detection on the motor | Urgent events and motor protection do not depend on software or serial traffic |
 | Signal processing | Raw sensor data sent to the controller | Analog sensors are amplified and filtered on their own node, and the slip node reads a digital accelerometer over I2C, so only digital data crosses the cable | Cleaner, more reliable sensor feedback |
-| Sensors | Capacitive arrays, 6-axis force sensor, ToF, IMU | FSR with force-to-voltage signal conditioning and active low-pass filter, IR photodiode pair with band-pass filter, digital 3-axis accelerometer with motion interrupt | Kept the same functions with lower-cost parts we could design and test in one semester |
+| Sensors | Capacitive arrays, 6-axis force sensor, ToF, IMU | Interlink FSR 402 with a voltage divider, gain stage and low-pass filter on an MCP6004 op-amp, IR photodiode pair with band-pass filter, digital 3-axis accelerometer with motion interrupt | Kept the same functions with lower-cost parts we could design and test in one semester |
 | User feedback | OLED force display and LEDs | 16x2 character LCD and indicator LEDs (status plus one per node) on the hub | Shows live gripper status for debugging and demos |
 
 Features from the "100 Ranked Needs" that did not make the final design were mostly lower-priority convenience and integration items: vacuum attachments, rotary wrist mounts, firmware update tools, and Arduino/I2C compatibility. We left them out to focus on the core needs of force compliance, reliable sensor feedback, and serviceability.
