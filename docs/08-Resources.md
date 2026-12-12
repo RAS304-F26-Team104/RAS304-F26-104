@@ -29,8 +29,4 @@ title: Resources
 
 !!! note "CAD Files"
 
-    CAD files for the gripper will be posted here as a zip download.
-
-<!-- When the CAD zip is ready, save it as docs/static/team104-cad.zip and replace the note above with:
-[Download Team 104 CAD files (.zip)](static/team104-cad.zip)
--->
+    **[Download Team 104 CAD files (.zip)](static/team104-cad.zip)**: contains `Claw.f3d`, the Fusion 360 model of the gripper claw.
