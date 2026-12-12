@@ -19,32 +19,19 @@ Describe the distilled purpose, function, or reason for your product to exist. F
 
 
 
-> ## Team Charter
-<!-- 
-Five shared goals that our team discussed were:
+## Team Charter
 
-1. Help us better understand how to integrate hardware, mechanical, and software systems to create a proper embedded system.
-2. Create a project that integrates the core concepts from this course into a tangible project that effectively showcases practical skills to potential future employers and collaborators.
-3. Gain practical insight on end-to-end product development by creating a functional system to a real problem. 
-4. Design a project that can be easily serviceable instead of having to teardown the whole system.
-5. We're quite interested in learning how to design custom pcbs and are also pretty vested in robotic arm applications so seeing both of those put together sounds quite fun. -->
+!!! abstract "Team Charter"
 
-Our team is excited to combine our passion for robotics and interest in custom electronics to build a working robotics gripper from start to finish. This project will help us better understand how to integrate hardware, mechanical design, and software to create a proper embedded system.
-We'll be able to create a project that integrates the core concepts from this course into a tangible project that effectively showcases practical skills to potential future employers and collaborators.
-We will also gain practical insight on end-to-end product development by creating a functional system to a real problem.
-We want to prioritize modular mechanical assembly that allows our end users to swap out worn components quickly without requiring a full teardown of the gripper or mounting hardware.
-We're quite interested in learning how to design custom pcbs and are also pretty vested in robotic arm applications so seeing both of those put together is very cool.
-<br>
+    Team 104 came together around a shared passion for robotics and custom electronics. We set out to build a working robotic gripper from start to finish, and in doing so learned to integrate hardware, mechanical design, and software into one complete embedded system. Each of us designed our own custom PCB node, and together we brought those nodes up on a shared UART bus. We prioritized a modular, serviceable design so individual nodes and worn components can be swapped without tearing down the whole gripper. The finished product showcases practical, end-to-end product development skills to future employers and collaborators.
 
+## Product Mission Statement
 
+!!! success "Product Mission Statement"
 
+    **To build a smart robotic gripper that senses force, proximity, and slip, and uses that feedback to automatically adjust its grip, so it can safely handle both fragile and non-fragile objects.**
 
-> ## Product Mission Statement
-
-After discussing our project goals, our team decided to focus on creating a robotic gripper that demonstrates the core concepts of embedded systems while remaining realistic to complete within the semester. We agreed that the gripper should focus on reliable movement and a robust feedback loop rather than trying to include overly complex physical features.
-We're integrating force sensing, object proximity sensors, and an accelerometer-based slip detection system; creating a feedback loop that allows the gripper to automatically adjust its grip.
-Our design approach of four sensing nodes with a master bus will allow us to easily test, troubleshoot, and improve our individual nodes in a simple manner.
-<br>
+    Our final design pairs a master bus node with dedicated sensing and actuation nodes, closing the feedback loop in firmware. We focused on reliable movement and a robust feedback loop over overly complex physical features, and the modular node architecture let us test, troubleshoot, and improve each subsystem on its own.
 
 
 ## Communication Channels

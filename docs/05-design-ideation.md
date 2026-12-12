@@ -266,21 +266,53 @@ To apply rankings to our top ideas, we utilized the priority weighting system (P
 Another aspect our group started thinking about was software applications which we included in our top 100 rankings.  Hardware and electronics alone wouldn't be able to achieve our goals for what we would consider a “smart” gripper. We began to talk about and include an emphasis on firmware, digital filtering, and control algorithms to feature in our top 100 ideas.<br>
 
 ## Product Concepts
+
+**Concept One: Tactile Housing Gripper.** A single housing holds the electronics, with status LEDs, an IR emitter/receiver for proximity, tactile sensing and FSRs on the fingers, and a DC motor driving the jaws through a central rack-and-pinion gear.
+
 ![Concept One](image/gripperconcept.png)
+
+**Concept Two: Sensor-Rich Gripper.** A feature-heavy design with a 6-axis force sensor at the arm flange, an OLED force display, force-level LEDs, a ToF distance sensor, an IMU for slip detection, gel finger pads, V-groove notches, limit switches, a slide-out PCB tray, and a self-locking worm-gear lead screw.
 
 ![Concept Two](image/gripperconcept2.png)
 
+**Concept Three: Haptic Claw.** Joseph's CAD model with parallel arms that keep the claws aligned, internal gearing for single-motor control, soft-ended claws, force sensors at the arm joints, and a force-level indicator.
+
 ![Concept Three](image/gripperconcept3.png)
 
-> ## Concept Selection Process
+## Final Design Update
 
-To select our final design, our team compared the initial design concepts we came up with against our highest ranked user needs (dynamic force compliance, modularity, reliable sensor feedback).
-We decided to draw inspiration from the strengths of all three design concepts.
-Our final design will end up looking similar to Joseph's CAD mock up mixed with the sensor designs.
-Having our sensors distributed across multiple nodes not only allows our team to each focus on a single part of the gripper without stepping on each other's toes, but helps us better handle the sensor data by providing our main host board sensor data for a closed-loop feedback system.
+### What We Learned Since Ideation
 
-> ## Design Deviation and Updates
+**User needs.** Our interview with Rajdeep Adak made sensing force across the gripping surface our top need. As we built the system, we learned that sensing alone is not enough. The gripper also has to *act* on that data quickly and safely. This raised the importance of a closed feedback loop, fast reporting of urgent events, and motor protection, which became core parts of the final design.
 
-While our final design still remains adherent to a lot of the original "100 Ranked Needs", one of the most notable differences was that it changed from having our boards daisy chained together to a master hub and spoke configuration.
-We realized that a daisy chained configuration would negatively affect not only debugging during development but also servicability for end users.
-Allowing users to swap out a single worn/damaged board rather than having to figure out where in the feedback loop the error was occuring aligns more with our updated Product Mission Statement.  
+**Competitive products.** The products we benchmarked split into two groups. Mechanical claws (with or without a servo) can grip but have no force feedback, and standalone FSR sensors measure force but do nothing with the reading. Our final design fills the gap between them with a gripper that measures force, proximity, and slip and adjusts its grip on its own. Concept Two showed us how easily a design can pile on sensors. Industrial-grade parts such as 6-axis force sensors would have pushed us past our cost target (under $300 FOB) and our semester timeline.
+
+**Development and serviceability.** Building and debugging the boards taught us that the system architecture matters as much as the sensors. A fault on one board should not take down the others, and each board should be testable by itself.
+
+### Changes in Project Direction
+
+| Area | Ideation plan | Final design | Why we changed |
+| --- | --- | --- | --- |
+| Board connection | Daisy-chained PCBs | Hub-and-spoke: a master bus node with a dedicated UART link to each node | A daisy chain made debugging harder and made servicing harder for end users. With one link per node, a fault stays isolated. |
+| Node layout | One housing with all electronics | One function per board: grip actuation, FSR force sensing, IR proximity, and accelerometer slip detection | Each teammate could own, build, and test one node independently |
+| Safety | Mostly firmware-based | Hardwired E-STOP and ALERT lines on every cable, plus current sensing and overload detection on the motor | Urgent events and motor protection do not depend on software or serial traffic |
+| Signal processing | Raw sensor data sent to the controller | Analog sensors are amplified and filtered on their own node, and the slip node reads a digital accelerometer over I2C, so only digital data crosses the cable | Cleaner, more reliable sensor feedback |
+| Sensors | Capacitive arrays, 6-axis force sensor, ToF, IMU | FSR with force-to-voltage signal conditioning and active low-pass filter, IR photodiode pair with band-pass filter, digital 3-axis accelerometer with motion interrupt | Kept the same functions with lower-cost parts we could design and test in one semester |
+| User feedback | OLED force display and LEDs | 16x2 character LCD and indicator LEDs (status plus one per node) on the hub | Shows live gripper status for debugging and demos |
+
+Features from the "100 Ranked Needs" that did not make the final design were mostly lower-priority convenience and integration items: vacuum attachments, rotary wrist mounts, firmware update tools, and Arduino/I2C compatibility. We left them out to focus on the core needs of force compliance, reliable sensor feedback, and serviceability.
+
+## Concept Selection Process
+
+!!! note "How We Chose Our Final Design"
+
+    **We combined the best ideas from all three concepts rather than selecting one concept as-is.**
+
+    1. **Score against ranked needs.** We compared each concept against our highest-priority user needs from the Product Requirements: dynamic force compliance, reliable sensor feedback, and modularity/serviceability.
+    2. **Check feasibility.** We filtered features by cost, part availability, and whether we could design, build, and test them within the semester.
+    3. **Take each concept's strengths.**
+        - From **Concept One**: IR proximity sensing, FSR force sensing on the fingers, status LEDs, and a DC motor drive.
+        - From **Concept Two**: accelerometer-based slip detection, a display for force and status feedback, and serviceable, swappable PCBs.
+        - From **Concept Three**: the mechanical layout with parallel aligned arms, single-motor control, and soft-ended claws.
+    4. **Split the system into nodes.** We broke the combined design into one board per function on a hub-and-spoke bus. This let each team member own one node and gave the master node all the sensor data it needs for closed-loop grip control.
+    5. **Decide as a team.** We discussed the options during our team syncs and settled the final design by consensus, as described in our Team Organization conflict-resolution process.

@@ -10,3 +10,14 @@ blockquote{
         color: var(--md-typeset-color);
     }
 }
+/* Charter / mission statement callouts: no title icon */
+.md-typeset .admonition.abstract > .admonition-title::before,
+.md-typeset .admonition.success > .admonition-title::before,
+.md-typeset .admonition.note > .admonition-title::before {
+    display: none;
+}
+.md-typeset .admonition.abstract > .admonition-title,
+.md-typeset .admonition.success > .admonition-title,
+.md-typeset .admonition.note > .admonition-title {
+    padding-left: 0.6rem;
+}
