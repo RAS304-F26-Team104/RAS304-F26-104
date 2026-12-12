@@ -22,7 +22,7 @@
       
       
       <link rel="icon" href="../static/logo304.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
             
 
     
@@ -322,13 +322,13 @@
   
   
     <li class="md-tabs__item">
-      <a href="../07-Software%20Proposal/" class="md-tabs__link">
+      <a href="../07-Software-Design/" class="md-tabs__link">
         
   
   
     
   
-  07 Software Proposal
+  Software Design
 
       </a>
     </li>
@@ -341,13 +341,32 @@
   
   
     <li class="md-tabs__item">
-      <a href="../Reports/" class="md-tabs__link">
+      <a href="../08-Resources/" class="md-tabs__link">
         
   
   
     
   
-  Reports
+  Resources
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../09-Reflection/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reflection
 
       </a>
     </li>
@@ -938,14 +957,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../07-Software%20Proposal/" class="md-nav__link">
+      <a href="../07-Software-Design/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    07 Software Proposal
+    Software Design
   
 
     
@@ -965,14 +984,41 @@
   
   
     <li class="md-nav__item">
-      <a href="../Reports/" class="md-nav__link">
+      <a href="../08-Resources/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Reports
+    Resources
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../09-Reflection/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reflection
   
 
     
@@ -1417,31 +1463,17 @@ From the ... which can be reviewed in ["Appendix: Team Organization"](https://em
 
 Describe the distilled purpose, function, or reason for your product to exist. From this form a team mission statement. Google's mission statement is:
 
- > "Google's mission is to organize the world's information and make it universally accessible and useful." --><blockquote>
-<h2 id="team-charter">Team Charter</h2>
-</blockquote>
-<!-- 
-Five shared goals that our team discussed were:
-
-1. Help us better understand how to integrate hardware, mechanical, and software systems to create a proper embedded system.
-2. Create a project that integrates the core concepts from this course into a tangible project that effectively showcases practical skills to potential future employers and collaborators.
-3. Gain practical insight on end-to-end product development by creating a functional system to a real problem. 
-4. Design a project that can be easily serviceable instead of having to teardown the whole system.
-5. We're quite interested in learning how to design custom pcbs and are also pretty vested in robotic arm applications so seeing both of those put together sounds quite fun. -->
-
-<p>Our team is excited to combine our passion for robotics and interest in custom electronics to build a working robotics gripper from start to finish. This project will help us better understand how to integrate hardware, mechanical design, and software to create a proper embedded system.
-We'll be able to create a project that integrates the core concepts from this course into a tangible project that effectively showcases practical skills to potential future employers and collaborators.
-We will also gain practical insight on end-to-end product development by creating a functional system to a real problem.
-We want to prioritize modular mechanical assembly that allows our end users to swap out worn components quickly without requiring a full teardown of the gripper or mounting hardware.
-We're quite interested in learning how to design custom pcbs and are also pretty vested in robotic arm applications so seeing both of those put together is very cool.
-<br></p>
-<blockquote>
+ > "Google's mission is to organize the world's information and make it universally accessible and useful." --><h2 id="team-charter">Team Charter</h2>
+<div class="admonition abstract">
+<p class="admonition-title">Team Charter</p>
+<p>Team 104 came together around a shared passion for robotics and custom electronics. We set out to build a working robotic gripper from start to finish, and in doing so learned to integrate hardware, mechanical design, and software into one complete embedded system. Each of us designed our own custom PCB node, and together we brought those nodes up on a shared UART bus. We prioritized a modular, serviceable design so individual nodes and worn components can be swapped without tearing down the whole gripper. The finished product showcases practical, end-to-end product development skills to future employers and collaborators.</p>
+</div>
 <h2 id="product-mission-statement">Product Mission Statement</h2>
-</blockquote>
-<p>After discussing our project goals, our team decided to focus on creating a robotic gripper that demonstrates the core concepts of embedded systems while remaining realistic to complete within the semester. We agreed that the gripper should focus on reliable movement and a robust feedback loop rather than trying to include overly complex physical features.
-We're integrating force sensing, object proximity sensors, and an accelerometer-based slip detection system; creating a feedback loop that allows the gripper to automatically adjust its grip.
-Our design approach of four sensing nodes with a master bus will allow us to easily test, troubleshoot, and improve our individual nodes in a simple manner.
-<br></p>
+<div class="admonition success">
+<p class="admonition-title">Product Mission Statement</p>
+<p><strong>To build a smart robotic gripper that senses force, proximity, and slip, and uses that feedback to automatically adjust its grip, so it can safely handle both fragile and non-fragile objects.</strong></p>
+<p>Our final design pairs a master bus node with dedicated sensing and actuation nodes, closing the feedback loop in firmware. We focused on reliable movement and a robust feedback loop over overly complex physical features, and the modular node architecture let us test, troubleshoot, and improve each subsystem on its own.</p>
+</div>
 <h2 id="communication-channels">Communication Channels</h2>
 <p>We will communicate primarily through cell and discord with a group chat of all team members.</p>
 <h3 id="team-member-communication-modes">Team Member Communication Modes</h3>
@@ -1686,7 +1718,7 @@ Joseph Zimmerman<br></p>
       <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.tabs.sticky", "toc.follow", "navigation.top", "navigation.path", "navigation.indexes", "navigation.prune", "content.action.edit", "navigation.footer"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../assets/javascripts/bundle.c21346df.min.js"></script>
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../javascripts/mathjax.js"></script>
       

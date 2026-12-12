@@ -20,7 +20,7 @@
       
       
       <link rel="icon" href="static/logo304.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
             
 
     
@@ -90,7 +90,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#team-introduction" class="md-skip">
+        <a href="#final-project" class="md-skip">
           Skip to content
         </a>
       
@@ -320,13 +320,13 @@
   
   
     <li class="md-tabs__item">
-      <a href="07-Software%20Proposal/" class="md-tabs__link">
+      <a href="07-Software-Design/" class="md-tabs__link">
         
   
   
     
   
-  07 Software Proposal
+  Software Design
 
       </a>
     </li>
@@ -339,13 +339,32 @@
   
   
     <li class="md-tabs__item">
-      <a href="Reports/" class="md-tabs__link">
+      <a href="08-Resources/" class="md-tabs__link">
         
   
   
     
   
-  Reports
+  Resources
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="09-Reflection/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reflection
 
       </a>
     </li>
@@ -487,6 +506,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
       
         <li class="md-nav__item">
+  <a href="#final-project" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Final Project
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#team-introduction" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -511,6 +541,17 @@
         
       </ul>
     </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#team-organization" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Team Organization
+      
+    </span>
+  </a>
   
 </li>
       
@@ -675,14 +716,14 @@
   
   
     <li class="md-nav__item">
-      <a href="07-Software%20Proposal/" class="md-nav__link">
+      <a href="07-Software-Design/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    07 Software Proposal
+    Software Design
   
 
     
@@ -702,14 +743,41 @@
   
   
     <li class="md-nav__item">
-      <a href="Reports/" class="md-nav__link">
+      <a href="08-Resources/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Reports
+    Resources
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="09-Reflection/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reflection
   
 
     
@@ -812,6 +880,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
       
         <li class="md-nav__item">
+  <a href="#final-project" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Final Project
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#team-introduction" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -836,6 +915,17 @@
         
       </ul>
     </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#team-organization" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Team Organization
+      
+    </span>
+  </a>
   
 </li>
       
@@ -885,24 +975,34 @@
 
   <h1>Home</h1>
 
-<center>
-<font size="8">End-Effector - Force Sensing Gripper<br>
-<font size="5">Team 104<br>
-Submission: October 29, 2026<br>
-<font size="4">Arizona State University<br>
-RAS 304<br>
-Professor Thangavelu<br>
+<div style="text-align:center; line-height:1.3; margin-bottom:1.5em;">
+  <div style="font-size:2em; font-weight:400;">End-Effector - Force Sensing Gripper</div>
+  <div style="font-size:1.2em; margin-top:0.3em;">Team 104 · Submission: December 11, 2026</div>
+  <div style="margin-top:0.3em;">Arizona State University · RAS 304 · Professor Thangavelu</div>
+</div>
 
-
-</font></font></font></center><font size="8"><font size="5"><font size="4">
+<h2 id="final-project">Final Project</h2>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="image/final-project.jpg" data-desc-position="bottom"><img alt="Team 104 Smart Gripper final hardware: three custom node PCBs with PIC18F57Q43 Curiosity Nano boards, an LCD status display, an FSR force sensor, and an accelerometer, wired together on the bench" src="image/final-project.jpg" style="display:block; margin:0 auto;" width="700"></a></p>
+<center><i>Final assembled Smart Gripper system: custom Team 104 node PCBs communicating over UART, with the FSR force sensor connected and the LCD showing live force and slip status.</i></center>
 
 <h2 id="team-introduction">Team Introduction</h2>
 <p>Our team is building a robotic gripper that will be able to sense how much force is being exerted on the object being picked up. Our system is divided into 4 nodes, a grip actuation node, a force sensing node, an object proximity node utilizing an IR photodiode, and a 3-axis accelerometer node for slip detection. Each node is built on one PCB and will send accumulated data to the bus node. The goal of our project is to utilize force data, object proximity, and slip detection to build a smart gripper that is capable of handling tasks and performing corrections automatically as well as gripping non-fragile and fragile objects.</p>
 <h3 id="project-summary">Project Summary</h3>
 <p>The Smart Gripper we are constructing is an end-effector that uses a five-node architecture. 
-A central Master bus node (powered by a PIC18F57Q43) coordinates telemetry from four dedicated peripheral subsystems: grip actuation, tactile force sensing, infrared proximity detection, and a 3-axis accelerometer utilizing op-amps for real-time slip detection. 
+A central Master bus node (powered by a PIC18F57Q43) coordinates telemetry from four dedicated peripheral subsystems: grip actuation, tactile force sensing, infrared proximity detection, and a digital 3-axis accelerometer for real-time slip detection. 
 By continuously polling sensor data and evaluating logic states across the UART network, the master controller dynamically adjusts motor actuation. 
 This closed-loop feedback allows the system to autonomously adjust its grip strength, ensuring it can safely secure delicate items without crushing them and automatically recover if payload slippage is detected.</p>
+<h2 id="team-organization">Team Organization</h2>
+<p>Over the semester our team carried this project from concept through custom PCB design, firmware, and integration. Our charter and mission statement below were updated to reflect the final design we delivered. The full team organization, communication plan, and roles are on the <a href="02-Team-Organization/">Team Organization</a> page.</p>
+<div class="admonition abstract">
+<p class="admonition-title">Team Charter</p>
+<p>Team 104 came together around a shared passion for robotics and custom electronics. We set out to build a working robotic gripper from start to finish, and in doing so learned to integrate hardware, mechanical design, and software into one complete embedded system. Each of us designed our own custom PCB node, and together we brought those nodes up on a shared UART bus. We prioritized a modular, serviceable design so individual nodes and worn components can be swapped without tearing down the whole gripper. The finished product showcases practical, end-to-end product development skills to future employers and collaborators.</p>
+</div>
+<div class="admonition success">
+<p class="admonition-title">Product Mission Statement</p>
+<p><strong>To build a smart robotic gripper that senses force, proximity, and slip, and uses that feedback to automatically adjust its grip, so it can safely handle both fragile and non-fragile objects.</strong></p>
+<p>Our final design pairs a master bus node with dedicated sensing and actuation nodes, closing the feedback loop in firmware. We focused on reliable movement and a robust feedback loop over overly complex physical features, and the modular node architecture let us test, troubleshoot, and improve each subsystem on its own.</p>
+</div>
 <h2 id="team-members-datasheet-links">Team Members Datasheet links</h2>
 <table>
 <thead>
@@ -933,7 +1033,7 @@ This closed-loop feedback allows the system to autonomously adjust its grip stre
 <td><a href="https://thespiff.github.io/jmzimme7_RAS304_F26/">Joseph Zimmerman's Github</a></td>
 </tr>
 </tbody>
-</table></font></font></font>
+</table>
 
 
 
@@ -1031,7 +1131,7 @@ This closed-loop feedback allows the system to autonomously adjust its grip stre
       <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.tabs", "navigation.tabs.sticky", "toc.follow", "navigation.top", "navigation.path", "navigation.indexes", "navigation.prune", "content.action.edit", "navigation.footer"], "search": "assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="assets/javascripts/bundle.c21346df.min.js"></script>
+      <script src="assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="javascripts/mathjax.js"></script>
       
